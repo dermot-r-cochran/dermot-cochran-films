@@ -1,0 +1,34 @@
+<!--
+  The block that replaces <div class="film-pending"> on a film page once its
+  MP4 is on the server. Not deployed (only site/ is).
+
+  - The MP4 and the poster live in /home/dermotco/films.dermotcochran.com/media/
+    on cPanel, never in git. Upload them with fileman-upload_files (see
+    CLAUDE.md), then link them here by their /media/ URL.
+  - The poster is a still from the film (a JPEG), tagged with the same XMP
+    Digital Source Type as the MP4.
+  - aria-describedby points at the provenance line so a screen reader hears
+    what in the film is generated.
+  - Captions: the films are music only, so no <track> is needed unless a film
+    has speech; if it has, add <track kind="captions" srclang="en" src="/media/<slug>.vtt" label="English">.
+  - Remove the page's <meta name="robots" content="noindex"> and change the
+    home page card's status line and poster when the film goes up.
+-->
+<video class="film-player"
+       controls
+       preload="metadata"
+       playsinline
+       poster="/media/SLUG-poster.jpg"
+       aria-label="FILM TITLE"
+       aria-describedby="provenance">
+  <source src="/media/SLUG.mp4" type="video/mp4" />
+  <p>Your browser cannot play this film. <a href="/media/SLUG.mp4">Download the MP4</a>.</p>
+</video>
+
+<p class="provenance" id="provenance">Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from the photographs. Music generated with MyTunes (AI).</p>
+
+<h2>Photographs</h2>
+<!-- One line per scene, linking the photo page on dermotcochran.com. -->
+<ul>
+  <li><a href="https://dermotcochran.com/photos/SLUG/">PHOTO TITLE</a></li>
+</ul>
