@@ -1,0 +1,11 @@
+# The build output of scripts/deploy.mjs
+dist/
+
+# Films and their media never go in git: they live on cPanel under media/.
+*.mp4
+*.mov
+*.webm
+*.m4a
+*.wav
+*.mp3
+media/

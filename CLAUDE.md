@@ -1,0 +1,103 @@
+# dermot-cochran-films: rules for every session
+
+This file carries Dermot's rulings for this repository. Cloud sessions cannot see his
+local memory, so anything a session needs to follow belongs here. The decision record
+is dermot-r-cochran/dermot-cochran-photography issue #421.
+
+## What the site is
+
+https://films.dermotcochran.com: short films made from photographs already published
+on dermotcochran.com. Motion is generated with Grok from the photographs; music is
+generated with MyTunes. It is kept apart from the photography portfolio, whose rule
+is that a photograph's main subject is never generated.
+
+## Where the video files live (his ruling, 19 Dec 2026)
+
+- *"Use cpanel as much as possible."* Clarified: *"use Cpanel rather than consider
+  YouTube or Vimeo, but Pages sites are also just fine."*
+- **MP4s and their posters live on cPanel only**: account `dermotco`, server sv99
+  (dermotcochran.com's account), folder `/home/dermotco/films.dermotcochran.com/media/`,
+  served at `https://films.dermotcochran.com/media/<file>`.
+- **Never YouTube or Vimeo. Never in git** (`.gitignore` blocks video and audio files
+  and any `media/` folder).
+- Upload a film with the WebPros MCP: `si_cpanel_user_api_method_upload_on_host`,
+  method `fileman-upload_files`, arguments `{"dir": "/home/dermotco/films.dermotcochran.com/media", "overwrite": 0}`.
+  Each file can be up to 100 MB. Then read the folder back with `fileman-list_files`.
+- Upload only a film that Dermot has named as finished (on #421 or in chat).
+
+## Where the site is served from
+
+- **Now:** the cPanel subdomain. Its docroot is `/home/dermotco/films.dermotcochran.com`.
+  That docroot is deliberately **outside `public_html`**, because the photography
+  site's deploy runs `rsync --delete` into `public_html`. Never move it inside.
+- GitHub Pages is also allowed by his ruling. The site stays here for now
+  because the media is on cPanel, and Pages for a private repo needs a paid plan.
+- The docroot also holds files that cPanel made: `.htaccess` (its PHP block),
+  `.user.ini`, `php.ini`, `.well-known/` (SSL validation) and `cgi-bin/`.
+  Leave them in place.
+
+## Deploying
+
+The site is plain static HTML in `site/`; there is no build tool to install.
+
+1. Merge to `main` by PR.
+2. From an up-to-date `main`: get an upload URL from the WebPros MCP
+   (`si_cpanel_user_api_method_upload_on_host`, `fileman-upload_files`, the dermotco
+   serverGuid `f2924311-13fe-4ac3-af78-da95d8fbb4dc`), then run
+   `node scripts/deploy.mjs "<uploadUrl>"`. It stamps every page and
+   `/version.txt` with `git describe --tags --always --dirty`, and uploads with
+   overwrite into the docroot.
+3. Verify: `curl -s https://films.dermotcochran.com/version.txt`. Its `commit:` line
+   must equal `git rev-parse HEAD` on `main`, and `version:` must not end in `-dirty`.
+
+**The deploy never deletes anything.** It only adds or overwrites the files it
+builds. It refuses any target outside the docroot and any target in `media/`. A page
+removed from `site/` must be removed on the server by hand (`fileman-trash_file`).
+Never add `rsync --delete`, or any other deleting step, against the docroot.
+
+There is no cron and no cPanel Git clone yet. The repo is private, so a clone on
+the server would need an SSH deploy key, and creating credentials is his call.
+Until he decides, every deploy is run by a session as above.
+
+## Every film page
+
+- Use the pattern in `docs/film-page-template.html`: an HTML5 `<video controls
+  preload="metadata">` with a `poster`, an `aria-label` and a fallback download link.
+  A film whose MP4 is not on the server yet shows "This film is not yet published"
+  instead of a player, and carries `noindex`.
+- **The provenance line, verbatim from #421, on every film:**
+  *Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from
+  the photographs. Music generated with MyTunes (AI).*
+  Grok's Brand Guidelines may add wording (open on #421).
+- List each scene's source photograph, linked to its page on dermotcochran.com.
+  Write this only from his confirmation, never from a guess at what the frame shows.
+- Never invent a film's title, description, sources or track. A film not yet made gets
+  no page.
+
+## Provenance tagging (his rule since 21 Nov 2026, videos included)
+
+Every generated or altered image or video carries the IPTC Digital Source Type in
+its own XMP. For an MP4 it goes in the `uuid` box; the poster JPEG gets it too.
+Use `trainedAlgorithmicMedia` for a Grok clip made from his photographs, plus a
+short plain description. Tag the file before it is uploaded to `media/`.
+
+## Standing rules from #421 (from Grok's and MyTunes' terms, read 19 Dec 2026)
+
+- Upload to Grok only photographs already published on dermotcochran.com, at site
+  size. Never competition masters or full-resolution frames: Grok's terms take a
+  perpetual, sublicensable licence to uploads.
+- Use Grok only while logged in, with *Improve the model* off.
+- No people in any frame that goes to Grok or MyTunes.
+- CC BY-NC-ND 4.0 covers the photographs, the edit and the text. The music is
+  labelled AI-generated and is excluded. No monetisation.
+
+## Music
+
+His taste, for any music prompt a session drafts: classical, rock or Celtic techno;
+beautiful, dramatic, haunting, enigmatic, mysterious and hopeful. Haunting should still
+resolve toward hope. A track he chose or a prompt he wrote is used exactly as given.
+
+## Landing work
+
+Branch, PR, merge on green. Commit messages and PR bodies are written to files.
+Then deploy and check `/version.txt`. "Merged" is not "live" until that check passes.
