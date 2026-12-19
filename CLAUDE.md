@@ -35,6 +35,10 @@ is that a photograph's main subject is never generated.
 - The docroot also holds files that cPanel made: `.htaccess` (its PHP block),
   `.user.ini`, `php.ini`, `.well-known/` (SSL validation) and `cgi-bin/`.
   Leave them in place.
+- The docroot `.htaccess` also has `Options -Indexes` below the cPanel block
+  (added 19 Dec 2026), so `/media/` and other folders give no directory listing
+  and a film is not discoverable before its page is up. This line lives on the
+  server only. Keep it if the file is ever edited, and read it back after any save.
 
 ## Deploying
 
