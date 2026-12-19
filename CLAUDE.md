@@ -90,6 +90,11 @@ short plain description. Tag the file before it is uploaded to `media/`.
 - Upload to Grok only photographs already published on dermotcochran.com, at site
   size. Never competition masters or full-resolution frames: Grok's terms take a
   perpetual, sublicensable licence to uploads.
+  **This applies from 19 Dec 2026.** Asked whether it covers earlier clips, he
+  said *"Yes, from 19 Dec"*. *Meditative Pulse* was made before that from his
+  own originals, *"on my phone and originals taken by me on that phone or one
+  of my cameras"*. It stands as an exception from before the rule, and nothing
+  about the clip changes.
 - Use Grok only while logged in, with *Improve the model* off.
 - No people in any frame that goes to Grok or MyTunes.
 - CC BY-NC-ND 4.0 covers the photographs, the edit and the text. The music is
