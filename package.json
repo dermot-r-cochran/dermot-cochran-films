@@ -1,0 +1,10 @@
+{
+  "name": "dermot-cochran-films",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/tag-provenance.test.mjs",
+    "tag": "node scripts/tag-provenance.mjs",
+    "build": "node scripts/deploy.mjs --build-only"
+  }
+}

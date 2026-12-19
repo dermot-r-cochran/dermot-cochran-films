@@ -83,7 +83,16 @@ Until he decides, every deploy is run by a session as above.
 Every generated or altered image or video carries the IPTC Digital Source Type in
 its own XMP. For an MP4 it goes in the `uuid` box; the poster JPEG gets it too.
 Use `trainedAlgorithmicMedia` for a Grok clip made from his photographs, plus a
-short plain description. Tag the file before it is uploaded to `media/`.
+short plain description. Tag the file before it is uploaded to `media/`:
+
+    node scripts/tag-provenance.mjs <film>.mp4 <film>-poster.jpg
+    node scripts/tag-provenance.mjs <film>.mp4 --read
+
+The default note is the #421 label and the rights line excludes the music.
+`--source composite-ai` is for a cut that mixes generated footage with his own
+unaltered footage. The tagger appends a box to the MP4 and inserts a segment in
+the JPEG; it never re-encodes. Re-encoding afterwards drops the tag, so tag
+last. `npm test` checks it.
 
 ## Standing rules from #421 (from Grok's and MyTunes' terms, read 19 Dec 2026)
 
