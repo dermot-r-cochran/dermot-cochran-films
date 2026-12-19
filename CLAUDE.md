@@ -121,6 +121,19 @@ His taste, for any music prompt a session drafts: classical, rock or Celtic tech
 beautiful, dramatic, haunting, enigmatic, mysterious and hopeful. Haunting should still
 resolve toward hope. A track he chose or a prompt he wrote is used exactly as given.
 
+## Related repositories
+
+The whole map is `RELATED-REPOSITORIES.md` in `dermot-r-cochran/star-rangers`;
+this names only this repository's neighbours.
+
+- **`dermot-r-cochran/dermot-cochran-photography`**, the portfolio at
+  dermotcochran.com. Since 19 Dec 2026 only photographs published there, at site
+  size, go to Grok for these films. Each film page links its scenes' photo pages,
+  and the site links back to dermotcochran.com. Nothing from this repository goes
+  into the portfolio, whose rule is that a photograph's main subject is never
+  generated. The decision record for this site is that repository's issue #421.
+- **`dermot-r-cochran/star-rangers`** holds the map, and nothing else crosses.
+
 ## Landing work
 
 Branch, PR, merge on green. Commit messages and PR bodies are written to files.
