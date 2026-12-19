@@ -91,10 +91,10 @@ async function upload(uploadUrl) {
     const text = await res.text();
     let ok = res.ok;
     try {
+      // The upload URL answers {"data": {"size", "sha256", "result": <panel response>}}.
       const json = JSON.parse(text);
-      const result = json.result ?? json;
-      const inner = result.result ?? result;
-      if (inner.status === 0 || (inner.data && inner.data.failed > 0)) ok = false;
+      const panel = json?.data?.result;
+      if (!panel || panel.status !== 1 || panel.data?.failed > 0 || panel.data?.succeeded !== 1) ok = false;
     } catch {
       // non-JSON body: rely on the HTTP status
     }
