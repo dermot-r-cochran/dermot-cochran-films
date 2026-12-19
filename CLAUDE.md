@@ -15,23 +15,29 @@ is that a photograph's main subject is never generated.
 
 - *"Use cpanel as much as possible."* Clarified: *"use Cpanel rather than consider
   YouTube or Vimeo, but Pages sites are also just fine."*
-- **MP4s and their posters live on cPanel only**: account `dermotco`, server sv99
-  (dermotcochran.com's account), folder `/home/dermotco/films.dermotcochran.com/media/`,
-  served at `https://films.dermotcochran.com/media/<file>`.
+- **MP4s and their posters live on cPanel only**: on the cPanel account that hosts
+  dermotcochran.com, in the folder `films.dermotcochran.com/media/` under its home
+  directory, served at `https://films.dermotcochran.com/media/<file>`.
 - **Never YouTube or Vimeo. Never in git** (`.gitignore` blocks video and audio files
   and any `media/` folder).
 - Upload a film with the WebPros MCP: `si_cpanel_user_api_method_upload_on_host`,
-  method `fileman-upload_files`, arguments `{"dir": "/home/dermotco/films.dermotcochran.com/media", "overwrite": 0}`.
+  method `fileman-upload_files`, arguments `{"dir": "films.dermotcochran.com/media", "overwrite": 0}` (a relative
+  `dir` resolves against the account's home directory).
   Each file can be up to 100 MB. Then read the folder back with `fileman-list_files`.
 - Upload only a film that Dermot has named as finished (on #421 or in chat).
 
+**This repository is public (since 19 Dec 2026).** Never write the cPanel account
+name, its home path, the server name or the WebPros serverGuid into any file here;
+use paths relative to the account's home. Sessions on his PC have them in local memory.
+
 ## Where the site is served from
 
-- **Now:** the cPanel subdomain. Its docroot is `/home/dermotco/films.dermotcochran.com`.
+- **Now:** the cPanel subdomain. Its docroot is `films.dermotcochran.com` in the
+  account's home directory.
   That docroot is deliberately **outside `public_html`**, because the photography
   site's deploy runs `rsync --delete` into `public_html`. Never move it inside.
 - GitHub Pages is also allowed by his ruling. The site stays here for now
-  because the media is on cPanel, and Pages for a private repo needs a paid plan.
+  because the media is on cPanel, and Pages would need the media URLs to point back to cPanel.
 - The docroot also holds files that cPanel made: `.htaccess` (its PHP block),
   `.user.ini`, `php.ini`, `.well-known/` (SSL validation) and `cgi-bin/`.
   Leave them in place.
@@ -46,8 +52,8 @@ The site is plain static HTML in `site/`; there is no build tool to install.
 
 1. Merge to `main` by PR.
 2. From an up-to-date `main`: get an upload URL from the WebPros MCP
-   (`si_cpanel_user_api_method_upload_on_host`, `fileman-upload_files`, the dermotco
-   serverGuid `f2924311-13fe-4ac3-af78-da95d8fbb4dc`), then run
+   (`si_cpanel_user_api_method_upload_on_host`, `fileman-upload_files`, on the server
+   that `si_cpanel_allowed_hosts_list` gives for dermotcochran.com), then run
    `node scripts/deploy.mjs "<uploadUrl>"`. It stamps every page and
    `/version.txt` with `git describe --tags --always --dirty`, and uploads with
    overwrite into the docroot.

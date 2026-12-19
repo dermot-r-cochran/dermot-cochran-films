@@ -6,7 +6,7 @@
 //
 // <uploadUrl> comes from the WebPros MCP tool
 // si_cpanel_user_api_method_upload_on_host with methodName
-// "fileman-upload_files" on the dermotco server (sv99). It is short-lived and
+// "fileman-upload_files" on dermotcochran.com's cPanel server. It is short-lived and
 // is never written to disk or committed.
 //
 // What it does:
@@ -26,7 +26,9 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFi
 import { dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DOCROOT = "/home/dermotco/films.dermotcochran.com";
+// Relative: cPanel resolves it against the account's home directory, so no
+// account name is written in this public repository.
+const DOCROOT = "films.dermotcochran.com";
 const DOMAIN = "https://films.dermotcochran.com/";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
