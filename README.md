@@ -5,7 +5,7 @@ Short films made from Dermot Cochran's published photographs: motion generated w
 Kept apart from the photography portfolio (dermot-cochran-photography), whose rule is that a photograph's main subject is never generated.
 
 - `site/`: the static site (plain HTML and one stylesheet; no build tool).
-- `scripts/deploy.mjs`: stamps the version and uploads `site/` to the cPanel subdomain, deleting nothing.
+- `scripts/cpanel-autopull.sh` and `scripts/cpanel-deploy.sh`: the nightly pull and deploy on cPanel, deleting nothing; `scripts/deploy.mjs` uploads the same build from a PC.
 - `docs/film-page-template.html`: the video block for a film page.
 - `CLAUDE.md`: the standing rules: where the films live, how to deploy, provenance.
 
