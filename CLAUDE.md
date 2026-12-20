@@ -92,10 +92,14 @@ stops it with a failure mail.
   preload="metadata">` with a `poster`, an `aria-label` and a fallback download link.
   A film whose MP4 is not on the server yet shows "This film is not yet published"
   instead of a player, and carries `noindex`.
-- **The provenance line, verbatim from #421, on every film:**
-  *Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from
+- **The provenance line on every film:**
+  *Photographs and edit: Dermot Cochran. Motion: Created with Grok (SpaceXSI), from
   the photographs. Music generated with MyTunes (AI).*
-  Grok's Brand Guidelines may add wording (open on #421).
+  The #421 line, amended 20 Dec 2026 at his *"add Created with Grok to the film
+  credits"*: Grok's Brand Guidelines (spacexsi.com/legal/brand-guidelines, dated
+  14 Feb 2025) ask for the exact phrase *"Created with Grok"* (or *"Written with
+  Grok"* for text), legible and noticeable wherever the material is published. Keep
+  the phrase verbatim in every credit, the site footer included.
 - List each scene's source photograph, linked to its page on dermotcochran.com.
   Write this only from his confirmation, never from a guess at what the frame shows.
 - Never invent a film's title, description, sources or track. A film not yet made gets
