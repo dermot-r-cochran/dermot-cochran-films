@@ -6,10 +6,16 @@ is dermot-r-cochran/dermot-cochran-photography issue #421.
 
 ## What the site is
 
-https://films.dermotcochran.com: short films made from photographs already published
-on dermotcochran.com. Motion is generated with Grok from the photographs; music is
-generated with MyTunes. It is kept apart from the photography portfolio, whose rule
-is that a photograph's main subject is never generated.
+https://films.dermotcochran.com: short films made from his own photographs (which
+ones: *Standing rules* below). Motion is generated with Grok from the photographs;
+music is generated with MyTunes. It is kept apart from the photography portfolio,
+whose rule is that a photograph's main subject is never generated.
+
+**Not covered here:** Star Rangers theme music videos may use generated images.
+His words, 20 Dec 2026: *"generated images may be used for Star Rangers theme
+music videos"*. The photo criteria in this file are for films made from his
+photographs. They do not limit those videos, which follow the star-rangers
+repo's own image rules. Where those videos are hosted is not decided here.
 
 ## Where the video files live (his ruling, 19 Dec 2026)
 
@@ -112,29 +118,35 @@ last. `npm test` checks it.
 
 ## Standing rules from #421 (from Grok's and MyTunes' terms, read 19 Dec 2026)
 
-- Upload to Grok only photographs already published on dermotcochran.com, at site
-  size. Never competition masters or full-resolution frames: Grok's terms take a
-  perpetual, sublicensable licence to uploads.
-  **This applies from 19 Dec 2026.** Asked whether it covers earlier clips, he
-  said *"Yes, from 19 Dec"*. *Meditative Pulse* was made before that from his
-  own originals, *"on my phone and originals taken by me on that phone or one
-  of my cameras"*. It stands as an exception from before the rule, and nothing
-  about the clip changes.
-  **Also eligible (his rulings, 20 Dec 2026), still at site size only:**
-  - every frame of a burst that has one frame published there: *"if one frame
-    from the burst is on my site then the whole burst is eligible for use"*;
-  - a near duplicate of a published frame: *"likewise a near duplicate would be
-    eligible"*.
+- **Which photographs may be used (his ruling, 20 Dec 2026, which replaces the
+  earlier published-only rule):** *"Anything that is not private, and does not
+  show recognizable people without their consent, and is not a personal family
+  photo, and does not show children or anything inappropriate, and is my original
+  photo and meets the quality bar may be used."* So a frame qualifies when **all**
+  of these hold:
+  1. it is his own original photograph;
+  2. it is not private;
+  3. it is not a personal or family photo;
+  4. it shows no recognisable person without that person's consent;
+  5. it shows no children;
+  6. it shows nothing inappropriate;
+  7. it meets the quality bar.
 
-  - every other version of a published frame, such as a different crop or edit,
-    or the mono version. Asked whether these count, he answered *"Yes, all
-    versions"*.
-
-  Still open (his to settle; don't assume either way): what threshold makes a
-  frame a near duplicate. His archive index matches frames within dhash 10, but
-  that is a tool setting, not his ruling.
+  Read "the quality bar" as the bar a frame would need for dermotcochran.com
+  itself. That reading is ours, not his words; ask him when a frame is borderline.
+  A frame does not have to be published first. Being on the site, or being a
+  version, a burst-mate or a near duplicate of a frame there, now only shows that
+  it meets the bar.
+- **Always at site size.** Never send competition masters or full-resolution
+  frames: Grok's terms take a perpetual, sublicensable licence to uploads.
+- The history behind the ruling: 19 Dec, published frames only (*"Yes, from
+  19 Dec"*). On 20 Dec he widened it to whole bursts with one frame published, to
+  near duplicates and to *"all versions"*, and then replaced it with the criteria
+  above. *Meditative Pulse*, made earlier from his own phone and camera originals,
+  needs no exception under the criteria.
 - Use Grok only while logged in, with *Improve the model* off.
-- No people in any frame that goes to Grok or MyTunes.
+- People: only as the criteria above allow. A recognisable person needs their
+  consent, and children never appear. (This replaces #421's "no people in any frame".)
 - CC BY-NC-ND 4.0 covers the photographs, the edit and the text. The music is
   labelled AI-generated and is excluded. No monetisation.
 
@@ -156,10 +168,8 @@ short sequence of his own real frames, so there are two ways to use one:
   provenance line is his to word. It takes no `trainedAlgorithmicMedia` tag.
   Generated music on it is still labelled.
 - **With Grok.** Use burst frames as the start and end frames for a generated
-  clip, at site size. The burst qualifies when **any one of its frames** is
-  published on dermotcochran.com, or is a near duplicate of a published frame
-  (his rulings, 20 Dec 2026, under *Standing rules* above). If none is, the film
-  stays generator-free.
+  clip, at site size. A burst qualifies under the same criteria as any frame (see
+  *Standing rules*); one frame of it on the site shows it meets the bar.
 
 The frames live on his PC, not here. Like the MP4s, the frames and any working cut
 stay out of git.
@@ -170,8 +180,8 @@ The whole map is `RELATED-REPOSITORIES.md` in `dermot-r-cochran/star-rangers`;
 this names only this repository's neighbours.
 
 - **`dermot-r-cochran/dermot-cochran-photography`**, the portfolio at
-  dermotcochran.com. Since 19 Dec 2026 only photographs published there, at site
-  size, go to Grok for these films. Each film page links its scenes' photo pages,
+  dermotcochran.com. Frames for Grok are chosen by the criteria under *Standing
+  rules*, always at site size; the site's own bar is the quality bar. Each film page links its scenes' photo pages,
   and the site links back to dermotcochran.com. Nothing from this repository goes
   into the portfolio, whose rule is that a photograph's main subject is never
   generated. The decision record for this site is that repository's issue #421.
