@@ -52,7 +52,9 @@ The site is plain static HTML in `site/`; there is no build tool to install.
 
 **Nightly (since 20 Dec 2026, his "Yes, set it up"):** the cPanel account holds a
 clone of this public repository at `repositories/dermot-cochran-films` under its
-home. A cron line runs `scripts/cpanel-autopull.sh` once a night. It fast-forwards
+home. A cron line runs `scripts/cpanel-autopull.sh` at 02:30 server time each night
+(the server clock is five hours behind Dublin, so about 07:30 there; the
+photography pull runs at 02:00). It fast-forwards
 the clone to `origin/main` and, only if `main` moved since the last good deploy,
 runs `scripts/cpanel-deploy.sh`, which copies `site/` into the docroot with the
 version stamped. So **merged means live the next morning**, like his other cPanel
@@ -128,6 +130,25 @@ last. `npm test` checks it.
 His taste, for any music prompt a session drafts: classical, rock or Celtic techno;
 beautiful, dramatic, haunting, enigmatic, mysterious and hopeful. Haunting should still
 resolve toward hope. A track he chose or a prompt he wrote is used exactly as given.
+
+## Starting points: bursts (his suggestion, 20 Dec 2026)
+
+*"also consider using bursts as a starting point for videos"*. A burst is already a
+short sequence of his own real frames, so there are two ways to use one:
+
+- **No generator.** Align the frames and cut them together as motion. The
+  alignment step of his burst-stack tool (ORB plus RANSAC on the static
+  background) is the part that helps here; its darken blend is not. A film made
+  this way has no generated motion. The #421 label does not fit it, and its own
+  provenance line is his to word. It takes no `trainedAlgorithmicMedia` tag.
+  Generated music on it is still labelled.
+- **With Grok.** Use burst frames as the start and end frames for a generated
+  clip. From 19 Dec 2026 only photographs published on dermotcochran.com, at site
+  size, go to Grok. So a burst frame that isn't on the site has to be published
+  there first, by that site's own bar, or the film stays generator-free.
+
+The frames live on his PC, not here. Like the MP4s, the frames and any working cut
+stay out of git.
 
 ## Related repositories
 
