@@ -126,10 +126,13 @@ last. `npm test` checks it.
   - a near duplicate of a published frame: *"likewise a near duplicate would be
     eligible"*.
 
-  Still open (his to settle; don't assume either way):
-  - whether other versions of a published frame count, such as a different crop or edit, or the mono version;
-  - what threshold makes a frame a near duplicate. His archive index matches
-    frames within dhash 10, but that is a tool setting, not his ruling.
+  - every other version of a published frame, such as a different crop or edit,
+    or the mono version. Asked whether these count, he answered *"Yes, all
+    versions"*.
+
+  Still open (his to settle; don't assume either way): what threshold makes a
+  frame a near duplicate. His archive index matches frames within dhash 10, but
+  that is a tool setting, not his ruling.
 - Use Grok only while logged in, with *Improve the model* off.
 - No people in any frame that goes to Grok or MyTunes.
 - CC BY-NC-ND 4.0 covers the photographs, the edit and the text. The music is
