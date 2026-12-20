@@ -41,7 +41,7 @@ export const CODES = {
 };
 const CODE_BASE = "http://cv.iptc.org/newscodes/digitalsourcetype/";
 export const DEFAULT_NOTE =
-  "Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from the photographs. "
+  "Photographs and edit: Dermot Cochran. Motion: Created with Grok (SpaceXSI), from the photographs. "
   + "Music generated with MyTunes (AI).";
 const DEFAULT_TOOL = "Grok (SpaceXSI); MyTunes (AI); edit by Dermot Cochran";
 const CREDIT = "Dermot Cochran";
