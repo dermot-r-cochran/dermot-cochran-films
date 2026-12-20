@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Meditative Pulse, a short film made from Dermot Cochran's photographs. Not yet published." />
+  <meta name="description" content="Meditative Pulse, a short film made from Dermot Cochran's photographs." />
   <meta name="site-version" content="__SITE_VERSION__" />
-  <!-- Not yet published: kept out of search until the film itself is here. -->
-  <meta name="robots" content="noindex" />
   <title>Meditative Pulse | Dermot Cochran Films</title>
   <link rel="canonical" href="https://films.dermotcochran.com/films/meditative-pulse/" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -32,14 +30,39 @@
   <main id="main-content">
     <h1>Meditative Pulse</h1>
 
-    <!-- PENDING (dermot-cochran-photography#421): the MP4 is not on the
-         server yet, its source photographs are unconfirmed and its MyTunes
-         track is unnamed. When the file is uploaded to
-         media/, replace this block
-         with the <video> pattern in docs/film-page-template.html. -->
-    <div class="film-pending" role="note">This film is not yet published.</div>
+    <!-- Remade 20 Dec 2026 from photographs published on dermotcochran.com,
+         replacing the first cut at Dermot's "Replace it"
+         (dermot-cochran-photography#421). MP4 and poster are in media/ on cPanel. -->
+    <video class="film-player"
+           controls
+           preload="metadata"
+           playsinline
+           poster="/media/meditative-pulse-poster.jpg"
+           aria-label="Meditative Pulse"
+           aria-describedby="provenance">
+      <source src="/media/meditative-pulse.mp4" type="video/mp4" />
+      <p>Your browser cannot play this film. <a href="/media/meditative-pulse.mp4">Download the MP4</a>.</p>
+    </video>
 
-    <p class="provenance">Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from the photographs. Music generated with MyTunes (AI).</p>
+    <p class="provenance" id="provenance">Photographs and edit: Dermot Cochran. Motion generated with Grok (SpaceXSI) from the photographs. Music generated with MyTunes (AI).</p>
+
+    <p>Music: <i>The Stone Hall's Lullaby</i>, generated with MyTunes (AI).</p>
+
+    <h2>Photographs</h2>
+    <!-- In the order they appear in the film. -->
+    <ul>
+      <li><a href="https://dermotcochran.com/photos/above-the-clouds/">Above the Clouds</a></li>
+      <li><a href="https://dermotcochran.com/photos/two-and-a-half-seconds/">Two and a Half Seconds</a></li>
+      <li><a href="https://dermotcochran.com/photos/birch-avenue-in-winter/">Birch Avenue in Winter</a></li>
+      <li><a href="https://dermotcochran.com/photos/backlit-tree-fern/">Backlit Tree Fern</a></li>
+      <li><a href="https://dermotcochran.com/photos/silk-fall/">Silk Fall</a></li>
+      <li><a href="https://dermotcochran.com/photos/low-water-in-glenasmole/">Low Water in Glenasmole</a></li>
+      <li><a href="https://dermotcochran.com/photos/irelands-eye-path-to-tower/">Path to the Martello Tower</a></li>
+      <li><a href="https://dermotcochran.com/photos/across-the-sound/">Across the Sound</a></li>
+      <li><a href="https://dermotcochran.com/photos/the-turquoise-cove/">The Turquoise Cove</a></li>
+      <li><a href="https://dermotcochran.com/photos/killiney-bay-to-the-sugar-loaf/">Killiney Bay to the Sugar Loaf</a></li>
+      <li><a href="https://dermotcochran.com/photos/great-south-wall-light-track/">The Great South Wall</a></li>
+    </ul>
 
     <p><a href="/">&larr; All films</a></p>
   </main>
