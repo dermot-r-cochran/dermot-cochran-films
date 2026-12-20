@@ -120,6 +120,16 @@ last. `npm test` checks it.
   own originals, *"on my phone and originals taken by me on that phone or one
   of my cameras"*. It stands as an exception from before the rule, and nothing
   about the clip changes.
+  **Also eligible (his rulings, 20 Dec 2026), still at site size only:**
+  - every frame of a burst that has one frame published there: *"if one frame
+    from the burst is on my site then the whole burst is eligible for use"*;
+  - a near duplicate of a published frame: *"likewise a near duplicate would be
+    eligible"*.
+
+  Still open (his to settle; don't assume either way):
+  - whether other versions of a published frame count, such as a different crop or edit, or the mono version;
+  - what threshold makes a frame a near duplicate. His archive index matches
+    frames within dhash 10, but that is a tool setting, not his ruling.
 - Use Grok only while logged in, with *Improve the model* off.
 - No people in any frame that goes to Grok or MyTunes.
 - CC BY-NC-ND 4.0 covers the photographs, the edit and the text. The music is
@@ -143,9 +153,10 @@ short sequence of his own real frames, so there are two ways to use one:
   provenance line is his to word. It takes no `trainedAlgorithmicMedia` tag.
   Generated music on it is still labelled.
 - **With Grok.** Use burst frames as the start and end frames for a generated
-  clip. From 19 Dec 2026 only photographs published on dermotcochran.com, at site
-  size, go to Grok. So a burst frame that isn't on the site has to be published
-  there first, by that site's own bar, or the film stays generator-free.
+  clip, at site size. The burst qualifies when **any one of its frames** is
+  published on dermotcochran.com, or is a near duplicate of a published frame
+  (his rulings, 20 Dec 2026, under *Standing rules* above). If none is, the film
+  stays generator-free.
 
 The frames live on his PC, not here. Like the MP4s, the frames and any working cut
 stay out of git.
