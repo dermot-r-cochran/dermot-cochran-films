@@ -15,7 +15,8 @@ whose rule is that a photograph's main subject is never generated.
 His words, 20 Dec 2026: *"generated images may be used for Star Rangers theme
 music videos"*. The photo criteria in this file are for films made from his
 photographs. They do not limit those videos, which follow the star-rangers
-repo's own image rules. Where those videos are hosted is not decided here.
+repo's own image rules. **They live on the Star Rangers site, not here** (his
+*"Agreed, put them on the Star Rangers site"*, 20 Dec 2026).
 
 ## Where the video files live (his ruling, 19 Dec 2026)
 
