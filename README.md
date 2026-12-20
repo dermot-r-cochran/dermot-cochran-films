@@ -10,3 +10,7 @@ Kept apart from the photography portfolio (dermot-cochran-photography), whose ru
 - `CLAUDE.md`: the standing rules: where the films live, how to deploy, provenance.
 
 The films themselves are on cPanel under `media/`, never in this repository. Decisions are recorded on dermot-cochran-photography issue #421.
+
+## Licence
+
+The photographs, edits and text are © Dermot Cochran, licensed [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). The full text is in `LICENSE`, and it matches the site's footer. The generated music is not covered by that licence: it keeps its own tool's terms.
