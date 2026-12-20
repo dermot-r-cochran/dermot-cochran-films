@@ -1,6 +1,6 @@
 # dermot-cochran-films
 
-Short films made from Dermot Cochran's published photographs: motion generated with Grok from the photographs, set to music generated with MyTunes. Served at https://films.dermotcochran.com.
+Short films made from Dermot Cochran's own photographs (which ones: the standing rules in CLAUDE.md): motion generated with Grok from the photographs, set to music generated with MyTunes. Served at https://films.dermotcochran.com.
 
 Kept apart from the photography portfolio (dermot-cochran-photography), whose rule is that a photograph's main subject is never generated.
 
