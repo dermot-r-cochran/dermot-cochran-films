@@ -50,24 +50,32 @@ use paths relative to the account's home. Sessions on his PC have them in local 
 
 The site is plain static HTML in `site/`; there is no build tool to install.
 
-1. Merge to `main` by PR.
-2. From an up-to-date `main`: get an upload URL from the WebPros MCP
-   (`si_cpanel_user_api_method_upload_on_host`, `fileman-upload_files`, on the server
-   that `si_cpanel_allowed_hosts_list` gives for dermotcochran.com), then run
-   `node scripts/deploy.mjs "<uploadUrl>"`. It stamps every page and
-   `/version.txt` with `git describe --tags --always --dirty`, and uploads with
-   overwrite into the docroot.
-3. Verify: `curl -s https://films.dermotcochran.com/version.txt`. Its `commit:` line
-   must equal `git rev-parse HEAD` on `main`, and `version:` must not end in `-dirty`.
+**Nightly (since 20 Dec 2026, his "Yes, set it up"):** the cPanel account holds a
+clone of this public repository at `repositories/dermot-cochran-films` under its
+home. A cron line runs `scripts/cpanel-autopull.sh` once a night. It fast-forwards
+the clone to `origin/main` and, only if `main` moved since the last good deploy,
+runs `scripts/cpanel-deploy.sh`, which copies `site/` into the docroot with the
+version stamped. So **merged means live the next morning**, like his other cPanel
+sites. The cron is silent on success and mails only on failure. Its state and log
+are in `.films-autopull/` in the account home. cPanel's *Deploy HEAD Commit* runs
+the same script through `.cpanel.yml`.
 
-**The deploy never deletes anything.** It only adds or overwrites the files it
-builds. It refuses any target outside the docroot and any target in `media/`. A page
-removed from `site/` must be removed on the server by hand (`fileman-trash_file`).
-Never add `rsync --delete`, or any other deleting step, against the docroot.
+**Same day, if it can't wait:** either run `versioncontrol-update` (branch `main`),
+then `versioncontroldeployment-create` on that clone through the WebPros MCP, or
+get an upload URL (`si_cpanel_user_api_method_upload_on_host`,
+`fileman-upload_files`, on the server that `si_cpanel_allowed_hosts_list` gives
+for dermotcochran.com) and run `node scripts/deploy.mjs "<uploadUrl>"`.
 
-There is no cron and no cPanel Git clone yet. The repo is private, so a clone on
-the server would need an SSH deploy key, and creating credentials is his call.
-Until he decides, every deploy is run by a session as above.
+**Verify:** `curl -s https://films.dermotcochran.com/version.txt`. Its `commit:`
+line must equal `git rev-parse HEAD` on `main`, and `version:` must not end in
+`-dirty`.
+
+**No deploy ever deletes anything.** Both scripts only add or overwrite the files
+they build, and both refuse anything in `media/`. A page removed from `site/` must
+be removed on the server by hand (`fileman-trash_file`). Never add
+`rsync --delete`, or any other deleting step, against the docroot. Never edit files
+in the server clone: the autopull fast-forwards only, and a local change there
+stops it with a failure mail.
 
 ## Every film page
 

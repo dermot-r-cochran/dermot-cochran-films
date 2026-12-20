@@ -1,0 +1,7 @@
+---
+# cPanel Git Version Control: "Deploy HEAD Commit" runs this.
+# The nightly cron runs scripts/cpanel-autopull.sh, which calls the same
+# script. It copies site/ into the films docroot and never deletes anything.
+deployment:
+  tasks:
+    - bash -c 'bash scripts/cpanel-deploy.sh'
