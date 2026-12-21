@@ -194,5 +194,8 @@ this names only this repository's neighbours.
 
 ## Landing work
 
-Branch, PR, merge on green. Commit messages and PR bodies are written to files.
+Branch, PR, merge on green. Green is the *Test and build* check
+(`.github/workflows/ci.yml`: `npm test`, then `npm run build`). A new page rule
+in this file gets its test in `test/site-pages.test.mjs`. Commit messages and PR
+bodies are written to files.
 Then deploy and check `/version.txt`. "Merged" is not "live" until that check passes.
