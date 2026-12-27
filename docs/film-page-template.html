@@ -8,7 +8,9 @@
   - The poster is a still from the film (a JPEG), tagged with the same XMP
     Digital Source Type as the MP4.
   - aria-describedby points at the provenance line so a screen reader hears
-    what in the film is generated.
+    what in the film is generated. It is the page's only credit: the music line
+    gives the track title alone, and a film page's footer has no Grok or MyTunes
+    line (the home and About footers keep theirs).
   - Captions: the films are music only, so no <track> is needed unless a film
     has speech; if it has, add <track kind="captions" srclang="en" src="/media/<slug>.vtt" label="English">.
   - Remove the page's <meta name="robots" content="noindex"> and change the
@@ -26,6 +28,8 @@
 </video>
 
 <p class="provenance" id="provenance">Photographs and edit: Dermot Cochran. Motion: Created with Grok (SpaceXSI), from the photographs. Music generated with MyTunes (AI).</p>
+
+<p>Music: <i>TRACK TITLE</i></p>
 
 <h2>Photographs</h2>
 <!-- One line per scene, linking the photo page on dermotcochran.com. -->

@@ -37,8 +37,9 @@ test("site/ has pages and at least one film page", () => {
   assert.ok(filmPages.length > 0, "no film pages in site/films/");
 });
 
-test('footer credits Grok with the exact phrase "Created with Grok" (Every film page)', () => {
+test('footer outside the film pages credits Grok with the exact phrase "Created with Grok" (Every film page)', () => {
   for (const page of pages) {
+    if (filmPages.includes(page)) continue; // credited by its provenance line
     const footer = read(page).match(/<footer[\s\S]*?<\/footer>/);
     assert.ok(footer, `site/${rel(page)}: no <footer>`);
     assert.ok(
@@ -56,6 +57,16 @@ test("every film page has a provenance line, and a Grok credit is the #421 line 
     // word, so only a line that credits Grok has to be the exact #421 line.
     if (/grok/i.test(line[1])) {
       assert.equal(line[1].trim(), PROVENANCE, `site/${rel(page)}: Grok credit differs from the #421 line`);
+    }
+  }
+});
+
+test("a film page gives each generator credit once at most (Every film page)", () => {
+  for (const page of filmPages) {
+    const html = read(page).replace(/<!--[\s\S]*?-->/g, "");
+    for (const name of ["Grok", "MyTunes"]) {
+      const count = html.split(name).length - 1;
+      assert.ok(count <= 1, `site/${rel(page)}: ${name} is credited ${count} times`);
     }
   }
 });
