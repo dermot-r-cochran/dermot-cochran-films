@@ -103,6 +103,8 @@ stops it with a failure mail.
 - **The credit appears once on a film page** (27 Dec 2026, when he pointed out it
   was given twice). The provenance line is that credit. The music line gives only
   the track title, and a film page's footer has no Grok or MyTunes line.
+  Its licence line is only "© Dermot Cochran, CC BY-NC-ND 4.0 (music excluded)",
+  so that it does not repeat the credit (his "Yes, shorten it", the same day).
 - List each scene's source photograph, linked to its page on dermotcochran.com.
   Write this only from his confirmation, never from a guess at what the frame shows.
 - Add the page to `site/sitemap.xml` when its film is published (a `noindex` page stays
