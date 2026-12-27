@@ -121,3 +121,16 @@ test("a film page's licence line does not repeat the credit (Every film page)", 
     assert.doesNotMatch(footer, /photographs, edits|generated/i, `site/${rel(page)}`);
   }
 });
+
+test("only published film pages carry comments, on the photography board (Every film page)", () => {
+  for (const page of pages) {
+    const html = read(page);
+    const boxes = html.match(/giscus\.app\/client\.js/g) ?? [];
+    const published = filmPages.includes(page) && !/<meta name="robots"[^>]*noindex/i.test(html);
+    assert.equal(boxes.length, published ? 1 : 0, `site/${rel(page)}`);
+    if (published) {
+      assert.match(html, /data-repo="dermot-r-cochran\/dermot-cochran-photography"/, `site/${rel(page)}`);
+      assert.match(html, /data-mapping="pathname"/, `site/${rel(page)}`);
+    }
+  }
+});
