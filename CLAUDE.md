@@ -111,6 +111,10 @@ stops it with a failure mail.
   Write this only from his confirmation, never from a guess at what the frame shows.
 - Add the page to `site/sitemap.xml` when its film is published (a `noindex` page stays
   out). `npm test` checks the list.
+- **Comments** (27 Dec 2026, his "The photo site's existing board as recommended"):
+  every published film page ends with the giscus box, on the photography
+  repository's Discussions board, one thread per page by pathname. Moving a film
+  page's address would lose its thread. The home and About pages have none.
 - Never invent a film's title, description, sources or track. A film not yet made gets
   no page.
 
