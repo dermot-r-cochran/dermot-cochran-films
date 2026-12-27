@@ -99,7 +99,10 @@ stops it with a failure mail.
   credits"*: Grok's Brand Guidelines (spacexsi.com/legal/brand-guidelines, dated
   14 Feb 2025) ask for the exact phrase *"Created with Grok"* (or *"Written with
   Grok"* for text), legible and noticeable wherever the material is published. Keep
-  the phrase verbatim in every credit, the site footer included.
+  the phrase verbatim in every credit, the home and About page footers included.
+- **The credit appears once on a film page** (27 Dec 2026, when he pointed out it
+  was given twice). The provenance line is that credit. The music line gives only
+  the track title, and a film page's footer has no Grok or MyTunes line.
 - List each scene's source photograph, linked to its page on dermotcochran.com.
   Write this only from his confirmation, never from a guess at what the frame shows.
 - Never invent a film's title, description, sources or track. A film not yet made gets
