@@ -104,3 +104,12 @@ test("every internal link outside /media/ reaches a file in site/", () => {
     }
   }
 });
+
+test("sitemap.xml lists every indexable page and nothing else (Every film page)", () => {
+  const listed = [...read(join(siteDir, "sitemap.xml")).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const wanted = pages
+    .filter((page) => !/<meta name="robots"[^>]*noindex/i.test(read(page)))
+    .map((page) => `https://films.dermotcochran.com/${rel(page).replace(/index\.html$/, "")}`);
+  assert.deepEqual(listed.sort(), wanted.sort());
+  assert.match(read(join(siteDir, "robots.txt")), /^Sitemap: https:\/\/films\.dermotcochran\.com\/sitemap\.xml$/m);
+});

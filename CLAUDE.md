@@ -105,6 +105,8 @@ stops it with a failure mail.
   the track title, and a film page's footer has no Grok or MyTunes line.
 - List each scene's source photograph, linked to its page on dermotcochran.com.
   Write this only from his confirmation, never from a guess at what the frame shows.
+- Add the page to `site/sitemap.xml` when its film is published (a `noindex` page stays
+  out). `npm test` checks the list.
 - Never invent a film's title, description, sources or track. A film not yet made gets
   no page.
 
