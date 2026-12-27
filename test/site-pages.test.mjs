@@ -113,3 +113,11 @@ test("sitemap.xml lists every indexable page and nothing else (Every film page)"
   assert.deepEqual(listed.sort(), wanted.sort());
   assert.match(read(join(siteDir, "robots.txt")), /^Sitemap: https:\/\/films\.dermotcochran\.com\/sitemap\.xml$/m);
 });
+
+test("a film page's licence line does not repeat the credit (Every film page)", () => {
+  for (const page of filmPages) {
+    const footer = read(page).match(/<footer[\s\S]*?<\/footer>/)[0];
+    assert.match(footer, /&copy; Dermot Cochran, <a [^>]*>CC BY-NC-ND 4\.0<\/a> \(music excluded\)/, `site/${rel(page)}`);
+    assert.doesNotMatch(footer, /photographs, edits|generated/i, `site/${rel(page)}`);
+  }
+});
